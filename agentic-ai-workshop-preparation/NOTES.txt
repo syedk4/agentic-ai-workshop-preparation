@@ -1,0 +1,67 @@
+===============================================
+AGENTI AI BOOTCAMP - COMMAND REFERENCE
+===============================================
+
+1. ACTIVATE VIRTUAL ENVIRONMENT
+   .venv\Scripts\Activate.ps1
+
+===============================================
+DAY 1 - EDGE CASE GENERATOR AGENT
+===============================================
+Command:
+   python -m src.agents.edgecase_agent --input data/requirements/login.txt
+
+Other requirement files:
+   python -m src.agents.edgecase_agent --input data/requirements/signup.txt
+   python -m src.agents.edgecase_agent --input data/requirements/shopping_cart.txt
+   python -m src.agents.edgecase_agent --input data/requirements/flight_booking.txt
+
+Output:
+   - outputs/testcase_generated/test_cases.csv
+   - outputs/testcase_generated/last_raw.json
+
+===============================================
+DAY 2 - REQUIREMENT GAP CHECKER AGENT
+===============================================
+Single file:
+   python -m src.agents.requirement_gap_checker --inputs data/requirements/login.txt
+
+Multiple files:
+   python -m src.agents.requirement_gap_checker --inputs data/requirements/login.txt data/requirements/signup.txt
+
+All files:
+   python -m src.agents.requirement_gap_checker --inputs data/requirements/login.txt data/requirements/signup.txt data/requirements/shopping_cart.txt data/requirements/flight_booking.txt
+
+Output:
+   - outputs/requirement_gap_checker/gaps.json
+   - outputs/requirement_gap_checker/summary.md
+   - outputs/requirement_gap_checker/last_raw.json
+
+===============================================
+LOG ANALYZER AGENT
+===============================================
+Single log file:
+   python -m src.agents.log_analyzer --inputs data/logs/app_startup_short.log
+
+Multiple log files:
+   python -m src.agents.log_analyzer --inputs data/logs/app_startup_short.log data/logs/runtime_errors.log
+
+With custom timeout:
+   python -m src.agents.log_analyzer --inputs data/logs/runtime_errors.log --timeout 120
+
+Analyze all groups (not just top 3):
+   python -m src.agents.log_analyzer --inputs data/logs/runtime_errors.log --llm-top -1
+
+Output:
+   - outputs/log_analyzer/log_findings.json
+   - outputs/log_analyzer/log_summary.md
+
+===============================================
+ORIGINAL TEST CASE AGENT (Reference)
+===============================================
+Command:
+   python -m src.agents.testcase_agent data/requirements/login.txt
+
+Output:
+   - outputs/testcase_generated/test_cases.csv
+   - outputs/testcase_generated/last_raw.json
